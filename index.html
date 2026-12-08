@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renovation Capacity Network — B2B Pilot Platform (Switzerland)</title>
+  <title>Renovation Capacity Network — B2B Platform (Switzerland)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,22 +49,6 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-  <!-- Top Pilot Banner -->
-  <div class="bg-brand-900 text-sand-100 text-xs py-2 px-4 flex flex-wrap items-center justify-between gap-2 border-b border-brand-800">
-    <div class="flex items-center gap-2">
-      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500/20 text-gold-400 border border-gold-500/40">
-        INTERACTIVE PILOT PROTOTYPE
-      </span>
-      <span>University of Neuchâtel — Business Model Innovation (Option B: Renovation Capacity Network)</span>
-    </div>
-    <div class="flex items-center gap-3 text-sand-200">
-      <span>Preset Scenarios:</span>
-      <button onclick="loadPreset('lausanne')" class="underline hover:text-gold-400 font-medium cursor-pointer">Lausanne (Slide 7)</button>
-      <span>•</span>
-      <button onclick="loadPreset('zurich')" class="underline hover:text-gold-400 font-medium cursor-pointer">Zürich Multi-Trade</button>
-    </div>
-  </div>
 
   <!-- Main App Shell -->
   <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto my-4 md:my-6 bg-white rounded-2xl shadow-sm border border-sand-200 overflow-hidden">
@@ -116,7 +100,7 @@
       <div class="pt-6 mt-6 border-t border-brand-900 text-xs text-sand-200 space-y-1">
         <div class="font-medium text-white">Logged in as SME Contractor:</div>
         <div>Léman Rénovation Sàrl (VD)</div>
-        <div class="text-[11px] text-gold-400">Regional Pilot • Phase 1</div>
+        <div class="text-[11px] text-gold-400">Suisse Romande & DACH</div>
       </div>
     </aside>
 
@@ -150,7 +134,7 @@
               <div>
                 <label class="block text-xs font-semibold text-brand-800 mb-1.5">Canton / Region</label>
                 <select id="input-region" onchange="updateRegionBadge()" class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
-                  <option value="Lausanne (VD)" selected>Lausanne (VD) — Pilot Region</option>
+                  <option value="Lausanne (VD)" selected>Lausanne (VD)</option>
                   <option value="Zürich (ZH)">Zürich (ZH)</option>
                   <option value="Genève (GE)">Genève (GE)</option>
                   <option value="Neuchâtel (NE)">Neuchâtel (NE)</option>
@@ -273,7 +257,7 @@
 
             <div class="divide-y divide-sand-100" id="selected-resources-summary"></div>
 
-            <!-- Financial & 5% Fee Transparency Box (Aligns Slide 7 & Slide 8) -->
+            <!-- Financial & 5% Fee Transparency Box -->
             <div class="bg-sand-100 p-6 border-t border-sand-200 space-y-2.5 text-sm">
               <div class="flex justify-between text-stone-600">
                 <span>Provider Subtotal (Labor & Equipment)</span>
@@ -282,7 +266,7 @@
               <div class="flex justify-between text-brand-700">
                 <span class="flex items-center gap-1.5">
                   <span>Managed Coordination & Verification Fee (5%)</span>
-                  <span class="text-[11px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 font-medium">Slide 8 Revenue Model</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 font-medium">Service Fee</span>
                 </span>
                 <span class="font-semibold" id="calc-fee">CHF 0</span>
               </div>
@@ -291,7 +275,7 @@
                 <span class="text-xl font-bold text-gold-600" id="calc-total">CHF 0</span>
               </div>
               <p class="text-[11px] text-stone-500 pt-1">
-                *Illustrative pilot pricing. Estimated administrative search & scheduling time saved: ~4–5 hours per multi-trade booking.
+                *Illustrative pricing. Estimated administrative search & scheduling time saved: ~4–5 hours per multi-trade booking.
               </p>
             </div>
           </div>
@@ -324,7 +308,7 @@
             <button onclick="goToStep(1)" class="px-4 py-2.5 rounded-lg border border-sand-300 bg-white hover:bg-sand-100 text-brand-800 text-sm font-medium cursor-pointer">
               Start Another Request
             </button>
-            <button onclick="alert('Pilot Demo: Unified PDF schedule & SIA verification pack downloaded.')" class="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-bold cursor-pointer">
+            <button onclick="alert('Unified PDF schedule & SIA verification pack downloaded.')" class="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-bold cursor-pointer">
               Download Coordinated Schedule (PDF)
             </button>
           </div>
@@ -405,22 +389,6 @@
     function updateRegionBadge() {
       const region = document.getElementById('input-region').value;
       document.getElementById('header-region-badge').textContent = 'Region: ' + region;
-    }
-
-    function loadPreset(type) {
-      if (type === 'lausanne') {
-        document.getElementById('input-project-name').value = 'Multi-Family Thermal Façade Retrofit — Lausanne';
-        document.getElementById('input-region').value = 'Lausanne (VD)';
-        document.getElementById('input-weeks').value = '2';
-        selectedIds = ['iso-leman', 'romand-echaf'];
-      } else {
-        document.getElementById('input-project-name').value = 'Deep Energy Retrofit (8 Apartments) — Zürich';
-        document.getElementById('input-region').value = 'Zürich (ZH)';
-        document.getElementById('input-weeks').value = '6';
-        selectedIds = ['iso-leman', 'romand-echaf', 'thermo-vaud'];
-      }
-      updateRegionBadge();
-      goToStep(1);
     }
 
     function filterProviders(trade) {
