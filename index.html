@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renovation Capacity Network — B2B Platform (Switzerland)</title>
+  <title>RenovaBuild — Provider Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -44,273 +44,672 @@
   </script>
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #f9f8f5; color: #073b24; }
-    .fade-in { animation: fadeIn 0.25s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .calendar-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #e5e1d8,
+        #e5e1d8 4px,
+        #f9f8f5 4px,
+        #f9f8f5 8px
+      );
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-sand-50 text-brand-800">
 
-  <!-- Main App Shell -->
-  <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto my-4 md:my-6 bg-white rounded-2xl shadow-sm border border-sand-200 overflow-hidden">
+  <!-- Main App Container (60% Light, 30% Deep Forest Green, 10% Gold Accents) -->
+  <div class="flex-1 flex flex-col md:flex-row max-w-[1360px] w-full mx-auto my-3 md:my-6 bg-white rounded-2xl shadow-sm border border-sand-200 overflow-hidden">
 
-    <!-- Dark Forest Sidebar (30% Green) -->
+    <!-- 30% Deep Forest Sidebar -->
     <aside class="w-full md:w-64 bg-brand-800 text-white flex flex-col justify-between p-5 shrink-0">
       <div>
-        <div class="flex items-center gap-3 pb-6 border-b border-brand-900">
-          <div class="w-9 h-9 rounded-lg bg-gold-500 text-brand-900 flex items-center justify-center font-bold text-lg">
-            R
-          </div>
-          <div>
-            <div class="font-semibold text-sm leading-tight">Renovation Capacity</div>
-            <div class="text-xs text-gold-400">Network • Switzerland</div>
+        <!-- RenovaBuild Brand Mark (Roof Chevron + Typography) -->
+        <div class="pb-6 border-b border-brand-900">
+          <div class="inline-flex flex-col items-start">
+            <svg class="w-12 h-4 text-gold-400 -mb-0.5 ml-3" viewBox="0 0 64 20" fill="none">
+              <path d="M4 17L32 4L60 17" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="font-extrabold text-xl tracking-tight text-white leading-none">
+              RenovaBuild
+            </div>
           </div>
         </div>
 
+        <!-- 6-Tab Navigation Matching Mockups -->
         <nav class="mt-6 space-y-1.5 text-sm">
-          <button onclick="goToStep(1)" id="nav-1" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition bg-brand-900 text-white font-medium border-l-4 border-gold-500">
-            <span class="w-5 h-5 rounded-full bg-gold-500 text-brand-900 text-xs flex items-center justify-center font-semibold">1</span>
-            <span>Project Brief</span>
+          <button onclick="goToStep('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left transition bg-brand-600 text-white font-semibold cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Dashboard</span>
           </button>
-          <button onclick="goToStep(2)" id="nav-2" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60">
-            <span class="w-5 h-5 rounded-full bg-brand-900 text-sand-200 text-xs flex items-center justify-center font-semibold">2</span>
-            <span>Find Resources</span>
+
+          <button onclick="goToStep('capacity')" id="nav-capacity" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>My Capacity</span>
           </button>
-          <button onclick="goToStep(3)" id="nav-3" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60">
-            <span class="w-5 h-5 rounded-full bg-brand-900 text-sand-200 text-xs flex items-center justify-center font-semibold">3</span>
-            <span>Coordinated Package</span>
+
+          <button onclick="goToStep('requests')" id="nav-requests" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60 cursor-pointer">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Requests</span>
+            </span>
+            <span id="sidebar-requests-badge" class="w-5 h-5 rounded-full bg-gold-500 text-brand-900 text-xs font-extrabold flex items-center justify-center">2</span>
           </button>
-          <button onclick="goToStep(4)" id="nav-4" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60">
-            <span class="w-5 h-5 rounded-full bg-brand-900 text-sand-200 text-xs flex items-center justify-center font-semibold">4</span>
-            <span>Confirm & Book</span>
+
+          <button onclick="goToStep('bookings')" id="nav-bookings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>Bookings</span>
+          </button>
+
+          <button onclick="goToStep('profile')" id="nav-profile" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span>Profile</span>
+          </button>
+
+          <button onclick="goToStep('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Settings</span>
           </button>
         </nav>
-
-        <!-- Net-Zero / Decarbonization Focus Box -->
-        <div class="mt-8 p-3.5 rounded-xl bg-brand-900 border-l-4 border-gold-500 text-xs space-y-1.5">
-          <div class="font-semibold text-gold-400 flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Net-Zero 2050 Alignment
-          </div>
-          <p class="text-sand-200 leading-relaxed">
-            Prioritizes SUVA-verified energy-retrofit crews & shared regional equipment to reduce idle capacity and Scope 3 transport emissions.
-          </p>
-        </div>
       </div>
 
-      <div class="pt-6 mt-6 border-t border-brand-900 text-xs text-sand-200 space-y-1">
-        <div class="font-medium text-white">Logged in as SME Contractor:</div>
-        <div>Léman Rénovation Sàrl (VD)</div>
-        <div class="text-[11px] text-gold-400">Suisse Romande & DACH</div>
+      <!-- Bottom Log Out -->
+      <div class="pt-6 mt-6 border-t border-brand-900">
+        <button onclick="goToStep('dashboard')" class="flex items-center gap-3 px-3.5 py-2 text-sm text-sand-200 hover:text-white transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span>Log out</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Main Content Area (60% Light) -->
+    <!-- 60% Light Main Content Area -->
     <main class="flex-1 flex flex-col bg-sand-50">
 
-      <!-- Horizontal Step Progress Header -->
-      <header class="bg-white border-b border-sand-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- Top Header Bar -->
+      <header class="bg-white border-b border-sand-200 px-6 md:px-8 py-4 flex items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-brand-600" id="step-eyebrow">Step 1 of 4 — Submit a Request</span>
-          <h1 class="text-xl font-bold text-brand-800" id="step-title">New Renovation Project Brief</h1>
-          <div class="w-10 h-1 bg-gold-500 rounded-full mt-1.5"></div>
+          <h1 class="text-xl font-bold text-brand-800" id="header-title">Good morning, IsoReno Services</h1>
+          <p class="text-xs text-stone-500 mt-0.5" id="header-subtitle">Here's your capacity, requests and bookings at a glance.</p>
         </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="px-2.5 py-1 rounded-md bg-sand-100 text-brand-800 font-medium border border-sand-200" id="header-region-badge">Region: Lausanne (VD)</span>
-          <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-800 font-medium border border-brand-200">5% Coordination Fee</span>
+        <div class="flex items-center gap-3">
+          <button onclick="goToStep('requests')" class="relative p-2 rounded-lg text-brand-800 hover:bg-sand-100 transition cursor-pointer" title="Notifications">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span id="bell-dot" class="w-2 h-2 rounded-full bg-gold-500 absolute top-2 right-2"></span>
+          </button>
+          <button onclick="goToStep('profile')" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-sand-100 transition cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-brand-700 text-gold-400 text-xs font-bold flex items-center justify-center">IS</span>
+            <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
         </div>
       </header>
 
-      <!-- Dynamic Step Views -->
-      <div class="flex-1 p-6 md:p-8 overflow-y-auto">
+      <!-- Dynamic Views Container -->
+      <div class="flex-1 p-6 md:p-7 overflow-y-auto space-y-6">
 
-        <!-- STEP 1: PROJECT BRIEF -->
-        <section id="step-1" class="fade-in max-w-3xl space-y-6">
-          <div class="bg-white p-6 rounded-xl border border-sand-200 shadow-xs space-y-5">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-brand-800 mb-1.5">Project Name</label>
-                <input type="text" id="input-project-name" value="Multi-Family Thermal Façade Retrofit — Lausanne" class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand-300 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+        <!-- ========================================================= -->
+        <!-- STEP 1: DASHBOARD                                         -->
+        <!-- ========================================================= -->
+        <section id="view-dashboard" class="fade-in space-y-5">
+          <!-- KPI Strip (4 Cards) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="goToStep('capacity')" class="bg-white p-4 rounded-xl border border-sand-200 hover:border-brand-700 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-brand-800 mb-1.5">Canton / Region</label>
-                <select id="input-region" onchange="updateRegionBadge()" class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
-                  <option value="Lausanne (VD)" selected>Lausanne (VD)</option>
-                  <option value="Zürich (ZH)">Zürich (ZH)</option>
-                  <option value="Genève (GE)">Genève (GE)</option>
-                  <option value="Neuchâtel (NE)">Neuchâtel (NE)</option>
-                </select>
+                <div class="text-xs text-stone-500 font-medium">Active capacity</div>
+                <div class="text-2xl font-extrabold text-brand-800" id="kpi-capacity">3</div>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-brand-800 mb-1.5">Start Date</label>
-                <input type="date" id="input-start-date" value="2027-05-10" class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand-300 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            <div onclick="goToStep('requests')" class="bg-white p-4 rounded-xl border border-sand-200 hover:border-brand-700 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-brand-800 mb-1.5">End Date (Duration)</label>
-                <select id="input-weeks" class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
-                  <option value="1">1 Week (40 hrs — Small Task)</option>
-                  <option value="2" selected>2 Weeks (80 hrs — Standard Retrofit)</option>
-                  <option value="6">6 Weeks (240 hrs — Deep Renovation)</option>
-                </select>
+                <div class="text-xs text-stone-500 font-medium">Incoming requests</div>
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl font-extrabold text-brand-800" id="kpi-requests">2</span>
+                  <span id="kpi-new-pill" class="px-2 py-0.5 rounded-full bg-gold-400/30 text-brand-900 text-[11px] font-bold">New</span>
+                </div>
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-brand-800 mb-2">Required Specialist Trades & Shared Equipment</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="trade-checkboxes">
-                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-brand-600 bg-brand-50 cursor-pointer">
-                  <input type="checkbox" value="insulation" checked class="accent-brand-600 w-4 h-4" />
-                  <div class="text-xs">
-                    <div class="font-semibold text-brand-800">Thermal Insulation Crew</div>
-                    <div class="text-stone-500">Minergie / GEAK certified</div>
-                  </div>
-                </label>
-                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-brand-600 bg-brand-50 cursor-pointer">
-                  <input type="checkbox" value="scaffolding" checked class="accent-brand-600 w-4 h-4" />
-                  <div class="text-xs">
-                    <div class="font-semibold text-brand-800">Modular Scaffolding</div>
-                    <div class="text-stone-500">Shared regional equipment</div>
-                  </div>
-                </label>
-                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sand-200 hover:border-sand-300 cursor-pointer">
-                  <input type="checkbox" value="heatpump" class="accent-brand-600 w-4 h-4" />
-                  <div class="text-xs">
-                    <div class="font-semibold text-brand-800">Heat Pump & Plumbing</div>
-                    <div class="text-stone-500">Fossil replacement</div>
-                  </div>
-                </label>
+            <div onclick="goToStep('bookings')" class="bg-white p-4 rounded-xl border border-sand-200 hover:border-brand-700 transition cursor-pointer flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="text-xs text-stone-500 font-medium">Confirmed bookings</div>
+                <div class="text-2xl font-extrabold text-brand-800" id="kpi-bookings">5</div>
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-brand-800 mb-1.5">Technical Scope & Decarbonization Notes</label>
-              <textarea id="input-notes" rows="3" class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand-300 focus:outline-none focus:ring-2 focus:ring-brand-600">External bio-based wood-fiber façade insulation (180 m²) and modular perimeter scaffolding for a 1970s residential building. Target: reduce heating demand by 45%.</textarea>
+            <div class="bg-white p-4 rounded-xl border border-sand-200 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs text-stone-500 font-medium">Utilisation (May)</div>
+                <div class="text-2xl font-extrabold text-brand-800" id="kpi-utilisation">75%</div>
+              </div>
             </div>
           </div>
 
-          <div class="flex justify-end">
-            <button onclick="goToStep(2)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-bold rounded-lg shadow-xs transition flex items-center gap-2 cursor-pointer">
-              <span>Find & Verify Available Resources</span>
-              <span>→</span>
-            </button>
+          <!-- Middle Row: My Available Capacity + Incoming Requests -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Left: My Available Capacity -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-brand-800 text-sm">
+                  <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>My Available Capacity</span>
+                </div>
+                <button onclick="goToStep('capacity')" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer">View all →</button>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 flex items-center gap-3.5">
+                <div class="w-16 h-16 rounded-lg bg-brand-100 border border-brand-200 flex items-center justify-center shrink-0 text-brand-700">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-bold text-sm text-brand-800 truncate">2-person insulation crew</div>
+                    <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-[11px] font-semibold">Available</span>
+                  </div>
+                  <div class="text-xs text-stone-600 mt-1">📍 Lausanne, VD</div>
+                  <div class="flex items-center justify-between mt-1">
+                    <span class="text-xs text-stone-600">📅 10 – 21 May 2027</span>
+                    <span class="text-sm font-extrabold text-brand-800">CHF 3,800 <span class="text-[11px] font-normal text-stone-500">per week</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-sand-100 text-brand-800 text-xs font-medium">Façade insulation</span>
+                <span class="px-2.5 py-1 rounded-md bg-sand-100 text-brand-800 text-xs font-medium">Exterior renovation</span>
+                <span class="px-2.5 py-1 rounded-md bg-sand-100 text-brand-800 text-xs font-medium">Team of 2</span>
+              </div>
+            </div>
+
+            <!-- Right: Incoming Requests -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-brand-800 text-sm">
+                  <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <span id="dash-req-title">Incoming Requests (2)</span>
+                </div>
+                <button onclick="goToStep('requests')" class="text-xs font-semibold text-brand-700 hover:underline cursor-pointer">View all →</button>
+              </div>
+              <div id="dash-requests-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Availability Calendar + Request Details -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Availability Calendar -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-brand-800 text-sm">
+                  <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <span>Availability Calendar</span>
+                </div>
+                <span class="text-xs font-bold text-brand-800">May 2027</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-4 items-start">
+                <div class="flex-1 w-full">
+                  <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-stone-500 pb-1.5">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                  </div>
+                  <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold" id="dash-calendar-grid"></div>
+                </div>
+                <div class="space-y-2 text-xs text-stone-600 pt-2 shrink-0">
+                  <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-brand-700 inline-block"></span> Available</div>
+                  <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-gold-400 inline-block"></span> Booked</div>
+                  <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded calendar-hatch border border-sand-300 inline-block"></span> Listed (pending)</div>
+                  <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-sand-100 border border-sand-200 inline-block"></span> Not available</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Request Details Preview -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3" id="dash-request-preview"></div>
           </div>
         </section>
 
-        <!-- STEP 2: FIND & VERIFY PROVIDERS -->
-        <section id="step-2" class="hidden fade-in space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-sand-200">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="font-semibold text-brand-800">Filter by Trade:</span>
-              <button onclick="filterProviders('all')" class="filter-pill px-3 py-1.5 rounded-full bg-brand-700 text-white font-medium cursor-pointer" data-filter="all">All Verified (4)</button>
-              <button onclick="filterProviders('insulation')" class="filter-pill px-3 py-1.5 rounded-full bg-sand-100 text-brand-800 hover:bg-sand-200 font-medium cursor-pointer" data-filter="insulation">Insulation Crews</button>
-              <button onclick="filterProviders('scaffolding')" class="filter-pill px-3 py-1.5 rounded-full bg-sand-100 text-brand-800 hover:bg-sand-200 font-medium cursor-pointer" data-filter="scaffolding">Scaffolding Rental</button>
-              <button onclick="filterProviders('heatpump')" class="filter-pill px-3 py-1.5 rounded-full bg-sand-100 text-brand-800 hover:bg-sand-200 font-medium cursor-pointer" data-filter="heatpump">HVAC / Heat Pumps</button>
+        <!-- ========================================================= -->
+        <!-- STEP 2: MY CAPACITY                                       -->
+        <!-- ========================================================= -->
+        <section id="view-capacity" class="hidden fade-in space-y-5">
+          <!-- Filter Bar + Gold CTA (+ List New Capacity) -->
+          <div class="bg-white p-4 rounded-xl border border-sand-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <select id="cap-filter-loc" onchange="renderCapacity()" class="px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-semibold text-brand-800">
+                <option value="all">📍 All Locations</option>
+                <option value="Lausanne, VD">Lausanne, VD</option>
+                <option value="Geneva, GE">Geneva, GE</option>
+              </select>
+              <span class="px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-semibold text-brand-800">📅 May 2027</span>
+              <select id="cap-filter-status" onchange="renderCapacity()" class="px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-semibold text-brand-800">
+                <option value="all">✓ All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Listed">Listed</option>
+              </select>
             </div>
-            <label class="flex items-center gap-2 text-xs font-medium text-brand-800 cursor-pointer">
-              <input type="checkbox" id="filter-eco" onchange="renderProviders()" checked class="accent-brand-600 rounded" />
-              <span>Low-Carbon / Minergie Certified Only</span>
-            </label>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Provider Cards List -->
-            <div class="lg:col-span-2 space-y-3" id="providers-list"></div>
-
-            <!-- Live Provider Verification Inspector (Like Step 3 in Mockup) -->
-            <div class="bg-white p-5 rounded-xl border border-sand-200 border-t-4 border-t-gold-500 shadow-xs h-fit space-y-4" id="provider-detail-panel">
-              <div class="text-xs font-semibold uppercase tracking-wider text-brand-600">Verification & Credentials</div>
-              <div id="detail-content"></div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <button onclick="goToStep(1)" class="px-4 py-2 text-sm font-medium text-stone-600 hover:text-brand-800 cursor-pointer">← Back to Brief</button>
-            <button onclick="goToStep(3)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-bold rounded-lg shadow-xs transition flex items-center gap-2 cursor-pointer">
-              <span>Build Coordinated Package</span>
-              <span>→</span>
+            <button onclick="openCapacityModal()" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-brand-900 text-xs font-extrabold transition cursor-pointer">
+              + List New Capacity
             </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Left 2 Cols: My Available Capacity List -->
+            <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-sand-200 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-brand-800 text-sm" id="cap-list-title">My Available Capacity (3)</h2>
+                <span class="text-xs text-stone-500">Sort by: <strong class="text-brand-800">Start date</strong></span>
+              </div>
+              <div id="capacity-items-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Right Col: Availability Planner -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-4 h-fit">
+              <div class="font-bold text-brand-800 text-sm flex items-center gap-2">
+                <span>📅 Availability Planner</span>
+              </div>
+              <div class="text-center font-bold text-sm text-brand-800">‹ &nbsp;&nbsp; May 2027 &nbsp;&nbsp; ›</div>
+              <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-stone-500">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold" id="cap-calendar-grid"></div>
+              <div class="pt-3 border-t border-sand-100 space-y-2 text-xs text-stone-600">
+                <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-brand-700 inline-block"></span> Listed (your capacity)</div>
+                <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-gold-400 inline-block"></span> Available (not yet listed)</div>
+                <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded calendar-hatch border border-sand-300 inline-block"></span> Booked (confirmed)</div>
+                <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-sand-100 border border-sand-200 inline-block"></span> Not available</div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- STEP 3: COORDINATED PACKAGE & REVENUE BREAKDOWN -->
-        <section id="step-3" class="hidden fade-in max-w-4xl space-y-6">
-          <div class="bg-brand-50 border border-brand-200 border-l-4 border-l-gold-500 rounded-xl p-4 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-brand-700 text-gold-400 flex items-center justify-center shrink-0 font-bold text-sm">✓</div>
-            <div class="text-xs text-brand-900 space-y-1">
-              <div class="font-bold text-sm">Single Coordinated Offer Ready</div>
-              <p class="text-brand-800">
-                Unlike directory listings, Renovation Capacity Network synchronizes delivery dates between your scaffolding supplier and specialist installation crew under one schedule and unified administrative support.
-              </p>
+        <!-- ========================================================= -->
+        <!-- STEP 3: REQUESTS                                          -->
+        <!-- ========================================================= -->
+        <section id="view-requests" class="hidden fade-in space-y-5">
+          <!-- Status Filter Pills -->
+          <div class="bg-white p-3.5 rounded-xl border border-sand-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs">
+              <button onclick="setRequestTab('New')" id="req-tab-New" class="px-3.5 py-1.5 rounded-full bg-brand-700 text-white font-bold cursor-pointer">New (2)</button>
+              <button onclick="setRequestTab('Pending')" id="req-tab-Pending" class="px-3.5 py-1.5 rounded-full bg-sand-100 text-brand-800 font-semibold cursor-pointer">Pending (1)</button>
+              <button onclick="setRequestTab('Reviewed')" id="req-tab-Reviewed" class="px-3.5 py-1.5 rounded-full bg-sand-100 text-brand-800 font-semibold cursor-pointer">Reviewed (0)</button>
             </div>
+            <span class="text-xs text-stone-500 font-medium">Filter: <strong class="text-brand-800">All projects</strong></span>
           </div>
 
-          <div class="bg-white rounded-xl border border-sand-200 shadow-xs overflow-hidden">
-            <div class="px-6 py-4 border-b border-sand-200 flex items-center justify-between">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Incoming Requests List -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-brand-800 text-sm" id="req-col-title">Incoming Requests</h2>
+                <span class="text-xs text-stone-500">Sort by: Newest</span>
+              </div>
+              <div id="requests-cards-container" class="space-y-3"></div>
+            </div>
+
+            <!-- Request Details Panel -->
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-4 h-fit" id="request-detail-box"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 4: BOOKINGS                                          -->
+        <!-- ========================================================= -->
+        <section id="view-bookings" class="hidden fade-in space-y-5">
+          <!-- Top Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-brand-50 p-4 rounded-xl border border-brand-200 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-white text-brand-700 flex items-center justify-center font-bold border border-brand-200">✓</div>
               <div>
-                <h2 class="font-bold text-brand-800 text-base" id="pkg-title">Coordinated Retrofit Package</h2>
-                <p class="text-xs text-stone-500" id="pkg-subtitle">Synchronized timeline • Verified Swiss SMEs</p>
+                <div class="text-xs text-brand-700 font-semibold">Confirmed</div>
+                <div class="text-2xl font-extrabold text-brand-800" id="book-count-confirmed">5</div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200">Schedules Aligned</span>
             </div>
-
-            <div class="divide-y divide-sand-100" id="selected-resources-summary"></div>
-
-            <!-- Financial & 5% Fee Transparency Box -->
-            <div class="bg-sand-100 p-6 border-t border-sand-200 space-y-2.5 text-sm">
-              <div class="flex justify-between text-stone-600">
-                <span>Provider Subtotal (Labor & Equipment)</span>
-                <span class="font-medium text-brand-800" id="calc-subtotal">CHF 0</span>
+            <div class="bg-white p-4 rounded-xl border border-sand-200 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-gold-400/20 text-gold-600 flex items-center justify-center font-bold">⚙</div>
+              <div>
+                <div class="text-xs text-stone-500 font-semibold">In Progress</div>
+                <div class="text-2xl font-extrabold text-brand-800">2</div>
               </div>
-              <div class="flex justify-between text-brand-700">
-                <span class="flex items-center gap-1.5">
-                  <span>Managed Coordination & Verification Fee (5%)</span>
-                  <span class="text-[11px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 font-medium">Service Fee</span>
-                </span>
-                <span class="font-semibold" id="calc-fee">CHF 0</span>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-sand-200 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-lg bg-sand-100 text-brand-700 flex items-center justify-center font-bold">★</div>
+              <div>
+                <div class="text-xs text-stone-500 font-semibold">Completed</div>
+                <div class="text-2xl font-extrabold text-brand-800">12</div>
               </div>
-              <div class="pt-2.5 border-t border-sand-200 flex justify-between items-baseline">
-                <span class="font-bold text-brand-800">Total Coordinated Package Estimate</span>
-                <span class="text-xl font-bold text-gold-600" id="calc-total">CHF 0</span>
-              </div>
-              <p class="text-[11px] text-stone-500 pt-1">
-                *Illustrative pricing. Estimated administrative search & scheduling time saved: ~4–5 hours per multi-trade booking.
-              </p>
             </div>
           </div>
 
-          <div class="flex items-center justify-between">
-            <button onclick="goToStep(2)" class="px-4 py-2 text-sm font-medium text-stone-600 hover:text-brand-800 cursor-pointer">← Adjust Selected Resources</button>
-            <button onclick="goToStep(4)" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-bold rounded-lg shadow-xs transition flex items-center gap-2 cursor-pointer">
-              <span>Confirm & Lock Coordinated Booking</span>
-              <span>✓</span>
-            </button>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left 5 Cols: Confirmed Bookings List -->
+            <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-sand-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-brand-800 text-sm" id="book-list-heading">Confirmed Bookings (5)</h2>
+              </div>
+              <div id="bookings-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Right 7 Cols: Coordinated Schedule, Contacts & Summary -->
+            <div class="lg:col-span-7 bg-white p-5 rounded-xl border border-sand-200 space-y-4" id="booking-detail-panel"></div>
           </div>
         </section>
 
-        <!-- STEP 4: BOOKING CONFIRMED -->
-        <section id="step-4" class="hidden fade-in max-w-2xl mx-auto text-center space-y-6 py-4">
-          <div class="w-16 h-16 rounded-full bg-brand-700 text-gold-400 flex items-center justify-center mx-auto text-3xl font-bold border-2 border-gold-500">
-            ✓
-          </div>
-          <div class="space-y-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">Booking Reference #RCN-2027-084</span>
-            <h2 class="text-2xl font-bold text-brand-800">Coordinated Booking Confirmed</h2>
-            <p class="text-sm text-stone-600 max-w-lg mx-auto">
-              All selected specialists and equipment providers have accepted the synchronized schedule. Our coordination desk has generated unified SIA-compliant dispatch sheets.
-            </p>
+        <!-- ========================================================= -->
+        <!-- STEP 5: PROFILE                                           -->
+        <!-- ========================================================= -->
+        <section id="view-profile" class="hidden fade-in space-y-5">
+          <!-- Company Header Card -->
+          <div class="bg-white p-6 rounded-xl border border-sand-200 flex flex-col md:flex-row items-start gap-6">
+            <div class="w-24 h-24 rounded-xl bg-sand-50 border border-sand-200 flex flex-col items-center justify-center text-center p-2 shrink-0">
+              <svg class="w-9 h-9 text-brand-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <span class="text-[11px] font-extrabold text-brand-800 leading-tight mt-1">IsoReno Services</span>
+            </div>
+            <div class="flex-1 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-xl font-extrabold text-brand-800">IsoReno Services</h2>
+                  <div class="text-xs text-stone-600">📍 Lausanne, VD</div>
+                </div>
+                <button onclick="goToStep('settings')" class="px-3.5 py-2 rounded-lg bg-brand-700 hover:bg-brand-600 text-white text-xs font-semibold cursor-pointer">
+                  ✎ Edit Profile
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-md bg-gold-400/25 text-brand-900 font-bold">★ 4.8 (27 reviews)</span>
+                <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-800 border border-brand-200 font-semibold">✓ Verified Provider</span>
+                <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-800 border border-brand-200 font-semibold">✓ Qualified & Insured</span>
+              </div>
+              <div class="pt-1">
+                <div class="text-xs font-bold text-brand-800">Overview</div>
+                <p class="text-xs text-stone-600 leading-relaxed mt-0.5">
+                  Specialist in residential facade renovation and insulation. We deliver energy-efficient, durable renovations with certified materials and an experienced, local team.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="bg-white p-6 rounded-xl border border-sand-200 text-left space-y-3 text-sm shadow-xs" id="confirmation-card"></div>
+          <!-- Services & Qualifications -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3">
+              <h3 class="font-bold text-brand-800 text-sm">Services Offered</h3>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-3 py-1.5 rounded-lg bg-sand-100 text-brand-800 font-semibold">Facade insulation</span>
+                <span class="px-3 py-1.5 rounded-lg bg-sand-100 text-brand-800 font-semibold">Exterior renovation</span>
+                <span class="px-3 py-1.5 rounded-lg bg-sand-100 text-brand-800 font-semibold">Scaffolding</span>
+                <span class="px-3 py-1.5 rounded-lg bg-sand-100 text-brand-800 font-semibold">Façade works</span>
+                <span class="px-3 py-1.5 rounded-lg bg-sand-100 text-brand-800 font-semibold">Renovation support</span>
+              </div>
+            </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button onclick="goToStep(1)" class="px-4 py-2.5 rounded-lg border border-sand-300 bg-white hover:bg-sand-100 text-brand-800 text-sm font-medium cursor-pointer">
-              Start Another Request
-            </button>
-            <button onclick="alert('Unified PDF schedule & SIA verification pack downloaded.')" class="px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-bold cursor-pointer">
-              Download Coordinated Schedule (PDF)
-            </button>
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-2.5">
+              <h3 class="font-bold text-brand-800 text-sm">Qualifications & Certifications</h3>
+              <ul class="space-y-1.5 text-xs text-stone-700">
+                <li class="flex items-center gap-2"><span class="text-brand-700 font-bold">✓</span> Federal contractor license (CH)</li>
+                <li class="flex items-center gap-2"><span class="text-brand-700 font-bold">✓</span> Safety certification (SUVA)</li>
+                <li class="flex items-center gap-2"><span class="text-brand-700 font-bold">✓</span> Energy renovation certification (Minergie®)</li>
+                <li class="flex items-center gap-2"><span class="text-brand-700 font-bold">✓</span> Liability insurance (CHF 10 million)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience, Team Size, Preferred Regions -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-2">
+              <h3 class="font-bold text-brand-800 text-sm">Project Experience</h3>
+              <div class="text-sm font-extrabold text-brand-800">120+ projects completed</div>
+              <ul class="text-xs text-stone-600 space-y-1">
+                <li>• Residential renovations (70%)</li>
+                <li>• Façade & insulation (90%)</li>
+                <li>• Avg. project size: CHF 50k – CHF 500k</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-sand-200 flex flex-col justify-center items-center text-center">
+              <h3 class="font-bold text-brand-800 text-sm mb-2">Team Size</h3>
+              <div class="text-3xl font-extrabold text-brand-800">8–15</div>
+              <div class="text-xs text-stone-500 mt-1">Employees</div>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3">
+              <h3 class="font-bold text-brand-800 text-sm">Preferred Project Regions</h3>
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200">VD</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200">GE</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200">FR</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200">NE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact & Trust Signals -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-2 text-xs">
+              <h3 class="font-bold text-brand-800 text-sm">Contact Information</h3>
+              <div class="text-stone-700">📞 +41 21 555 83 30</div>
+              <div class="text-stone-700">✉️ contact@isoreno.ch</div>
+              <div class="text-stone-700">🌐 www.isoreno.ch</div>
+            </div>
+
+            <div class="md:col-span-2 bg-white p-5 rounded-xl border border-sand-200 space-y-3">
+              <h3 class="font-bold text-brand-800 text-sm">Trust Signals</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs">
+                <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+                  <div class="font-extrabold text-brand-800 text-sm">4.8 / 5</div>
+                  <div class="text-stone-500 text-[11px]">(27 reviews)</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+                  <div class="font-extrabold text-brand-800 text-sm">10+ years</div>
+                  <div class="text-stone-500 text-[11px]">in business</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+                  <div class="font-extrabold text-brand-800 text-sm">Fully insured</div>
+                  <div class="text-stone-500 text-[11px]">(CHF 10M)</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+                  <div class="font-extrabold text-brand-800 text-sm">120+</div>
+                  <div class="text-stone-500 text-[11px]">projects</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-sand-50 border border-sand-200">
+                  <div class="font-extrabold text-brand-800 text-sm">Minergie®</div>
+                  <div class="text-stone-500 text-[11px]">expertise</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STEP 6: SETTINGS                                          -->
+        <!-- ========================================================= -->
+        <section id="view-settings" class="hidden fade-in space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Left Column: Notification Preferences + Billing & Payments -->
+            <div class="space-y-5">
+              <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-4">
+                <div>
+                  <h3 class="font-bold text-brand-800 text-sm">Notification Preferences</h3>
+                  <p class="text-xs text-stone-500">Choose which updates you want to receive and how.</p>
+                </div>
+                <div class="divide-y divide-sand-100 text-xs">
+                  <label class="py-3 flex items-center justify-between cursor-pointer">
+                    <div>
+                      <div class="font-bold text-brand-800">New requests</div>
+                      <div class="text-stone-500">Get notified when a new request matches your capacity.</div>
+                    </div>
+                    <input type="checkbox" checked class="accent-brand-700 w-4 h-4" />
+                  </label>
+                  <label class="py-3 flex items-center justify-between cursor-pointer">
+                    <div>
+                      <div class="font-bold text-brand-800">Booking updates</div>
+                      <div class="text-stone-500">Changes, confirmations and cancellations.</div>
+                    </div>
+                    <input type="checkbox" checked class="accent-brand-700 w-4 h-4" />
+                  </label>
+                  <label class="py-3 flex items-center justify-between cursor-pointer">
+                    <div>
+                      <div class="font-bold text-brand-800">Capacity match alerts</div>
+                      <div class="text-stone-500">Be alerted when new work fits your capacity.</div>
+                    </div>
+                    <input type="checkbox" checked class="accent-brand-700 w-4 h-4" />
+                  </label>
+                  <label class="py-3 flex items-center justify-between cursor-pointer">
+                    <div>
+                      <div class="font-bold text-brand-800">Email summary</div>
+                      <div class="text-stone-500">A daily summary of requests, bookings and activity.</div>
+                    </div>
+                    <input type="checkbox" class="accent-brand-700 w-4 h-4" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3.5 text-xs">
+                <div>
+                  <h3 class="font-bold text-brand-800 text-sm">Billing & Payments</h3>
+                  <p class="text-stone-500">Manage your billing information and payment settings.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Billing method</label>
+                    <select class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-medium">
+                      <option>Invoice (monthly)</option>
+                      <option>Bank Transfer (IBAN)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Payment terms</label>
+                    <select class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-medium">
+                      <option>30 days</option>
+                      <option>15 days</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-semibold text-brand-800 mb-1">Billing contact email</label>
+                  <input type="email" value="billing@isoreno.ch" class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50" />
+                </div>
+                <div class="p-3 rounded-lg bg-sand-50 border border-sand-200">
+                  <div class="font-bold text-brand-800">Billing address</div>
+                  <div class="text-stone-600 mt-0.5">IsoReno Services, Rue de l'Industrie 12, 1003 Lausanne, VD</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Availability Defaults + Account Security + Connected Contact Details -->
+            <div class="space-y-5">
+              <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3.5 text-xs">
+                <div>
+                  <h3 class="font-bold text-brand-800 text-sm">Availability Defaults</h3>
+                  <p class="text-stone-500">Set your general availability and working preferences.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Default working days</label>
+                    <select class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-medium">
+                      <option>Mon – Fri</option>
+                      <option>Mon – Sat</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Default working hours</label>
+                    <select class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-medium">
+                      <option>08:00 – 17:00</option>
+                      <option>07:30 – 16:30</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Default service area</label>
+                    <select class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-medium">
+                      <option>Lausanne, VD (50 km)</option>
+                      <option>Geneva, GE (40 km)</option>
+                      <option>Neuchâtel, NE (50 km)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Default crew size</label>
+                    <select class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50 font-medium">
+                      <option>2 persons</option>
+                      <option>3 persons</option>
+                      <option>4 persons</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-semibold text-brand-800 mb-1.5">Preferred work types</label>
+                  <div class="flex flex-wrap gap-2">
+                    <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-700 text-white font-semibold cursor-pointer">
+                      <input type="checkbox" checked class="accent-gold-500" /> Façade insulation
+                    </label>
+                    <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-700 text-white font-semibold cursor-pointer">
+                      <input type="checkbox" checked class="accent-gold-500" /> Scaffolding
+                    </label>
+                    <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sand-50 border border-sand-200 text-brand-800 font-semibold cursor-pointer">
+                      <input type="checkbox" class="accent-brand-700" /> Exterior renovation
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3 text-xs">
+                <div>
+                  <h3 class="font-bold text-brand-800 text-sm">Account Security</h3>
+                  <p class="text-stone-500">Keep your account secure.</p>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-sand-100">
+                  <div>
+                    <div class="font-bold text-brand-800">Password</div>
+                    <div class="text-stone-500">Last changed 3 months ago</div>
+                  </div>
+                  <button onclick="alert('Password reset link sent to contact@isoreno.ch')" class="px-3 py-1.5 rounded-lg border border-sand-300 bg-sand-50 hover:bg-sand-100 font-semibold text-brand-800 cursor-pointer">
+                    Change Password
+                  </button>
+                </div>
+                <label class="flex items-center justify-between pt-1 cursor-pointer">
+                  <div>
+                    <div class="font-bold text-brand-800">Two-factor authentication (2FA)</div>
+                    <div class="text-stone-500">Add an extra layer of security to your account.</div>
+                  </div>
+                  <input type="checkbox" checked class="accent-brand-700 w-4 h-4" />
+                </label>
+              </div>
+
+              <div class="bg-white p-5 rounded-xl border border-sand-200 space-y-3 text-xs">
+                <div>
+                  <h3 class="font-bold text-brand-800 text-sm">Connected Contact Details</h3>
+                  <p class="text-stone-500">Who we contact for requests, bookings and coordination.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Primary contact</label>
+                    <input type="text" value="IsoReno Services (you)" class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-brand-800 mb-1">Phone</label>
+                    <input type="text" value="+41 21 555 18 30" class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-semibold text-brand-800 mb-1">Notifications email</label>
+                  <input type="email" value="coordination@renovabuild.ch" class="w-full px-3 py-2 rounded-lg border border-sand-200 bg-sand-50" />
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button onclick="saveSettingsFeedback()" id="btn-save-settings" class="px-6 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-brand-900 text-sm font-extrabold transition cursor-pointer">
+                  ✓ Save Changes
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -318,238 +717,635 @@
     </main>
   </div>
 
+  <!-- Modal for Listing New Capacity (Step 2) -->
+  <div id="capacity-modal" class="hidden fixed inset-0 bg-brand-900/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl border border-sand-200 max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+        <h3 class="font-bold text-brand-800 text-base">List Available Crew or Equipment</h3>
+        <button onclick="closeCapacityModal()" class="text-stone-500 hover:text-brand-800 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-brand-800 mb-1">Resource Title</label>
+          <input type="text" id="new-cap-title" value="Heat Pump Installation Crew (2-person)" class="w-full px-3 py-2 rounded-lg border border-sand-300" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-brand-800 mb-1">Location</label>
+            <input type="text" id="new-cap-loc" value="Lausanne, VD" class="w-full px-3 py-2 rounded-lg border border-sand-300" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-800 mb-1">Weekly Rate (CHF)</label>
+            <input type="number" id="new-cap-rate" value="4000" class="w-full px-3 py-2 rounded-lg border border-sand-300" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-brand-800 mb-1">Available Period</label>
+          <input type="text" id="new-cap-dates" value="24 May – 4 Jun 2027 (2 weeks)" class="w-full px-3 py-2 rounded-lg border border-sand-300" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeCapacityModal()" class="px-4 py-2 rounded-lg border border-sand-300 text-xs font-semibold cursor-pointer">Cancel</button>
+        <button onclick="addNewCapacity()" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-brand-900 text-xs font-extrabold cursor-pointer">+ Publish Capacity</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const PROVIDERS = [
+    // =========================================================
+    // STATE & DATA (Directly aligned with Steps 1 to 6 Mockups)
+    // =========================================================
+    let capacityItems = [
       {
-        id: 'iso-leman',
-        name: 'IsoLéman Éco-Rénovation Sàrl',
-        trade: 'insulation',
-        tradeLabel: 'Thermal Façade Insulation Crew',
-        region: 'Lausanne (VD)',
-        rating: '4.9 (31 reviews)',
-        rateDisplay: 'CHF 95 / hr (2-person crew)',
-        weeklyCost: 3800,
-        availability: 'Available May – July 2027',
-        ecoCertified: true,
-        ecoBadge: 'Minergie & Bio-Insulation Specialist',
-        certifications: ['SUVA Safety Certified', 'Minergie Accredited Partner', 'GEAK Plus Retrofit Experience', '12+ yrs Swiss residential façades'],
-        notes: 'Specializes in wood-fiber and recycled cellulose exterior insulation with zero tenant displacement.'
+        id: 'cap-1',
+        title: '2-person insulation crew',
+        status: 'Available',
+        location: 'Lausanne, VD',
+        dates: '10 – 21 May 2027 (2 weeks)',
+        rate: 3800,
+        tags: ['Façade insulation', 'Exterior renovation', 'Team of 2']
       },
       {
-        id: 'romand-echaf',
-        name: 'Échafaudages Romands SA',
-        trade: 'scaffolding',
-        tradeLabel: 'Modular Perimeter Scaffolding',
-        region: 'Lausanne (VD)',
-        rating: '4.7 (19 reviews)',
-        rateDisplay: 'CHF 600 / week (180 m²)',
-        weeklyCost: 600,
-        availability: 'Available May – Aug 2027',
-        ecoCertified: true,
-        ecoBadge: 'Shared Regional Fleet (Low-Carbon Logistics)',
-        certifications: ['SUVA Scaffolding Norm Compliant', 'Local Depot (<12 km radius)', 'Pre-synchronized handover with façade crews'],
-        notes: 'Shares idle scaffolding inventory between regional SMEs to avoid duplicate transport trips.'
+        id: 'cap-2',
+        title: 'Modular scaffolding (rental)',
+        status: 'Available',
+        location: 'Lausanne, VD',
+        dates: '12 – 22 May 2027 (including setup & removal)',
+        rate: 1200,
+        tags: ['Modular system', 'Façade works', 'Full project period']
       },
       {
-        id: 'thermo-vaud',
-        name: 'ThermoVaud PAC & Sanitaire AG',
-        trade: 'heatpump',
-        tradeLabel: 'Air-to-Water Heat Pump Installation',
-        region: 'Lausanne / Zürich',
-        rating: '4.8 (24 reviews)',
-        rateDisplay: 'CHF 105 / hr',
-        weeklyCost: 4200,
-        availability: 'Available May – June 2027',
-        ecoCertified: true,
-        ecoBadge: 'Fossil-to-Renewable Heating Certified',
-        certifications: ['FWS Heat Pump System Module Certified', 'SUVA Certified', 'Das Gebäudeprogramm Subsidy Documentation'],
-        notes: 'Handles oil/gas boiler decommissioning and heat pump integration.'
-      },
-      {
-        id: 'standard-bau',
-        name: 'AlpinBau General Services GmbH',
-        trade: 'insulation',
-        tradeLabel: 'Standard Plastering & Insulation',
-        region: 'Zürich (ZH)',
-        rating: '4.4 (11 reviews)',
-        rateDisplay: 'CHF 88 / hr',
-        weeklyCost: 3520,
-        availability: 'Available June 2027',
-        ecoCertified: false,
-        ecoBadge: 'Conventional EPS Systems',
-        certifications: ['SUVA Certified', 'General Masonry & Facade'],
-        notes: 'Standard mineral and EPS insulation contractor.'
+        id: 'cap-3',
+        title: 'Painting team (3-person)',
+        status: 'Listed',
+        location: 'Lausanne, VD',
+        dates: '17 – 28 May 2027 (2 weeks)',
+        rate: 4200,
+        tags: ['Interior painting', 'Exterior painting', 'Team of 3']
       }
     ];
 
-    let selectedIds = ['iso-leman', 'romand-echaf'];
-    let currentFilter = 'all';
-    let inspectedId = 'iso-leman';
+    let requestsList = [
+      {
+        id: 'req-1',
+        title: 'Apartment building renovation',
+        location: 'Lausanne, VD',
+        dates: '10 – 22 May 2027',
+        duration: '2 weeks',
+        capacity: '2-person crew',
+        value: 7600,
+        status: 'New',
+        details: 'Renovation of residential façade, including insulation and exterior works for the full perimeter.',
+        tags: ['Façade insulation', 'Exterior renovation', 'Team of 2']
+      },
+      {
+        id: 'req-2',
+        title: 'Office façade renovation',
+        location: 'Geneva, GE',
+        dates: '24 May – 4 Jun 2027',
+        duration: '2 weeks',
+        capacity: '2-person crew',
+        value: 5200,
+        status: 'New',
+        details: 'Thermal envelope upgrade and bio-based exterior insulation panels for a 3-storey commercial building.',
+        tags: ['Façade insulation', 'Minergie standard', 'Team of 2']
+      },
+      {
+        id: 'req-3',
+        title: 'School scaffolding setup',
+        location: 'Nyon, VD',
+        dates: '7 – 18 Jun 2027',
+        duration: '2 weeks',
+        capacity: 'Scaffolding team',
+        value: 9800,
+        status: 'Pending',
+        details: 'Perimeter modular scaffolding installation and safety inspection for municipal school roof retrofit.',
+        tags: ['Scaffolding', 'SUVA certified', 'Full period']
+      }
+    ];
 
-    function updateRegionBadge() {
-      const region = document.getElementById('input-region').value;
-      document.getElementById('header-region-badge').textContent = 'Region: ' + region;
-    }
+    let bookingsList = [
+      {
+        id: 'book-1',
+        title: 'Apartment building renovation',
+        location: 'Lausanne, VD',
+        dates: '10 – 22 May 2027',
+        duration: '2 weeks',
+        status: 'Confirmed',
+        resources: ['2-person insulation crew', 'Scaffolding (rental)'],
+        value: 7600,
+        schedule: [
+          { task: 'Scaffolding — Setup', date: '10 – 11 May 2027', state: 'Confirmed' },
+          { task: 'Insulation crew — On site', date: '11 – 21 May 2027', state: 'In Progress' },
+          { task: 'Scaffolding — Removal', date: '22 May 2027', state: 'Planned' }
+        ]
+      },
+      {
+        id: 'book-2',
+        title: 'Office façade renovation',
+        location: 'Geneva, GE',
+        dates: '24 May – 4 Jun 2027',
+        duration: '2 weeks',
+        status: 'Confirmed',
+        resources: ['2-person insulation crew'],
+        value: 5200,
+        schedule: [
+          { task: 'Site preparation & safety check', date: '24 May 2027', state: 'Confirmed' },
+          { task: 'Insulation crew — On site', date: '25 May – 4 Jun 2027', state: 'Planned' }
+        ]
+      },
+      {
+        id: 'book-3',
+        title: 'Residential exterior works',
+        location: 'Nyon, VD',
+        dates: '7 – 18 Jun 2027',
+        duration: '2 weeks',
+        status: 'Confirmed',
+        resources: ['Painting team (3-person)', 'Scaffolding (rental)'],
+        value: 8400,
+        schedule: [
+          { task: 'Scaffolding — Setup', date: '7 Jun 2027', state: 'Confirmed' },
+          { task: 'Exterior finishing & painting', date: '8 – 18 Jun 2027', state: 'Planned' }
+        ]
+      },
+      {
+        id: 'book-4',
+        title: 'School insulation upgrade',
+        location: 'Morges, VD',
+        dates: '14 – 28 Jun 2027',
+        duration: '2 weeks',
+        status: 'Confirmed',
+        resources: ['2-person insulation crew'],
+        value: 7600,
+        schedule: [
+          { task: 'Thermal insulation installation', date: '14 – 28 Jun 2027', state: 'Confirmed' }
+        ]
+      },
+      {
+        id: 'book-5',
+        title: 'Villa façade refresh',
+        location: 'Vevey, VD',
+        dates: '1 – 10 Jul 2027',
+        duration: '1.5 weeks',
+        status: 'Confirmed',
+        resources: ['Painting team (3-person)'],
+        value: 6300,
+        schedule: [
+          { task: 'Exterior plaster & coating', date: '1 – 10 Jul 2027', state: 'Confirmed' }
+        ]
+      }
+    ];
 
-    function filterProviders(trade) {
-      currentFilter = trade;
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        if (btn.dataset.filter === trade) {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full bg-brand-700 text-white font-medium cursor-pointer';
+    let selectedRequestId = 'req-1';
+    let selectedRequestTab = 'New';
+    let selectedBookingId = 'book-1';
+
+    // =========================================================
+    // NAVIGATION CONTROLLER
+    // =========================================================
+    function goToStep(step) {
+      const views = ['dashboard', 'capacity', 'requests', 'bookings', 'profile', 'settings'];
+      views.forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+        const nav = document.getElementById('nav-' + v);
+        if (v === step) {
+          nav.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition bg-brand-600 text-white font-semibold cursor-pointer';
         } else {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-full bg-sand-100 text-brand-800 hover:bg-sand-200 font-medium cursor-pointer';
+          nav.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60 cursor-pointer';
         }
       });
-      renderProviders();
+
+      document.getElementById('view-' + step).classList.remove('hidden');
+
+      const headerMeta = {
+        dashboard: ['Good morning, IsoReno Services', "Here's your capacity, requests and bookings at a glance."],
+        capacity: ['My Capacity', 'Manage your available crews and equipment, set dates and weekly rates.'],
+        requests: ['Requests', 'Review incoming project requests and decide which to accept.'],
+        bookings: ['Bookings', 'Manage confirmed jobs, schedules and coordination.'],
+        profile: ['Company Profile', 'Manage your company details, qualifications and public profile.'],
+        settings: ['Settings', 'Control notifications, preferences and account settings.']
+      };
+
+      document.getElementById('header-title').textContent = headerMeta[step][0];
+      document.getElementById('header-subtitle').textContent = headerMeta[step][1];
+
+      if (step === 'dashboard') renderDashboard();
+      if (step === 'capacity') renderCapacity();
+      if (step === 'requests') renderRequests();
+      if (step === 'bookings') renderBookings();
     }
 
-    function toggleSelectProvider(id) {
-      if (selectedIds.includes(id)) {
-        selectedIds = selectedIds.filter(item => item !== id);
-      } else {
-        selectedIds.push(id);
+    // =========================================================
+    // CALENDAR HELPER (May 2027)
+    // =========================================================
+    function buildMayCalendar(containerId) {
+      // May 2027 starts on Saturday (5 empty leading slots Mon-Fri)
+      const leadingEmpty = 5;
+      const daysInMonth = 31;
+      const availableDays = [10, 11, 12, 13, 14, 17, 18, 19, 20, 21];
+      const bookedDays = [24, 25, 26, 27, 28];
+      const pendingDays = [15, 22];
+
+      let html = '';
+      for (let i = 0; i < leadingEmpty; i++) {
+        html += `<div class="py-1.5"></div>`;
       }
-      inspectedId = id;
-      renderProviders();
+      for (let d = 1; d <= daysInMonth; d++) {
+        let cls = 'bg-sand-100 text-stone-500';
+        if (availableDays.includes(d)) cls = 'bg-brand-700 text-white';
+        else if (bookedDays.includes(d)) cls = 'bg-gold-400 text-brand-900 font-bold';
+        else if (pendingDays.includes(d)) cls = 'calendar-hatch text-brand-800 border border-sand-300';
+
+        html += `<div class="py-1.5 rounded ${cls}">${d}</div>`;
+      }
+      document.getElementById(containerId).innerHTML = html;
     }
 
-    function inspectProvider(id) {
-      inspectedId = id;
-      renderDetailPanel();
+    // =========================================================
+    // STEP 1: RENDER DASHBOARD
+    // =========================================================
+    function renderDashboard() {
+      const newReqs = requestsList.filter(r => r.status === 'New');
+      document.getElementById('kpi-capacity').textContent = capacityItems.length;
+      document.getElementById('kpi-requests').textContent = newReqs.length;
+      document.getElementById('kpi-bookings').textContent = bookingsList.length;
+      document.getElementById('sidebar-requests-badge').textContent = newReqs.length;
+      document.getElementById('dash-req-title').textContent = `Incoming Requests (${newReqs.length})`;
+
+      if (newReqs.length === 0) {
+        document.getElementById('kpi-new-pill').classList.add('hidden');
+        document.getElementById('sidebar-requests-badge').classList.add('hidden');
+      }
+
+      const listEl = document.getElementById('dash-requests-list');
+      if (newReqs.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-sand-50 border border-sand-200 text-xs text-stone-500 text-center">All incoming requests have been reviewed.</div>`;
+      } else {
+        listEl.innerHTML = newReqs.map(r => `
+          <div onclick="selectDashRequest('${r.id}')" class="p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${selectedRequestId === r.id ? 'bg-brand-50/70 border-brand-700' : 'bg-sand-50 border-sand-200 hover:border-brand-600'}">
+            <div>
+              <div class="font-bold text-xs text-brand-800">${r.title}</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">📍 ${r.location} &nbsp;•&nbsp; 📅 ${r.dates}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="event.stopPropagation(); approveRequest('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-600 text-white text-[11px] font-bold cursor-pointer">✓ Approve</button>
+              <button onclick="event.stopPropagation(); declineRequest('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-sand-100 text-brand-800 border border-sand-300 text-[11px] font-semibold cursor-pointer">✕ Decline</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const activeReq = requestsList.find(r => r.id === selectedRequestId) || requestsList[0];
+      document.getElementById('dash-request-preview').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="font-bold text-brand-800 text-sm">📄 Request Details</div>
+          <span class="px-2 py-0.5 rounded bg-gold-400/25 text-brand-900 text-[11px] font-bold">${activeReq.status}</span>
+        </div>
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-sm text-brand-800">${activeReq.title}</div>
+            <div class="text-xs text-stone-600">Requested capacity: <strong class="text-brand-800">${activeReq.capacity}</strong></div>
+            <div class="text-xs text-stone-600">Period: <strong class="text-brand-800">${activeReq.dates}</strong></div>
+            <div class="text-xs text-stone-600">Location: <strong class="text-brand-800">${activeReq.location}</strong></div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-stone-500">Estimated value</div>
+            <div class="text-lg font-extrabold text-brand-800">CHF ${activeReq.value.toLocaleString('de-CH')}</div>
+            <div class="text-[11px] text-stone-500">(${activeReq.duration})</div>
+          </div>
+        </div>
+      `;
+
+      buildMayCalendar('dash-calendar-grid');
     }
 
-    function renderProviders() {
-      const ecoOnly = document.getElementById('filter-eco').checked;
-      const listEl = document.getElementById('providers-list');
-      const filtered = PROVIDERS.filter(p => {
-        const matchTrade = currentFilter === 'all' || p.trade === currentFilter;
-        const matchEco = !ecoOnly || p.ecoCertified;
-        return matchTrade && matchEco;
+    function selectDashRequest(id) {
+      selectedRequestId = id;
+      renderDashboard();
+    }
+
+    // =========================================================
+    // STEP 2: RENDER MY CAPACITY
+    // =========================================================
+    function renderCapacity() {
+      const locFilter = document.getElementById('cap-filter-loc').value;
+      const statusFilter = document.getElementById('cap-filter-status').value;
+
+      const filtered = capacityItems.filter(item => {
+        const matchLoc = locFilter === 'all' || item.location === locFilter;
+        const matchStatus = statusFilter === 'all' || item.status === statusFilter;
+        return matchLoc && matchStatus;
       });
 
-      listEl.innerHTML = filtered.map(p => {
-        const isSelected = selectedIds.includes(p.id);
-        return `
-          <div onclick="inspectProvider('${p.id}')" class="p-4 rounded-xl border transition cursor-pointer bg-white ${isSelected ? 'border-brand-700 ring-1 ring-brand-700' : 'border-sand-200 hover:border-sand-300'}">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="font-bold text-brand-800 text-sm">${p.name}</h3>
-                  <span class="text-xs text-gold-600 font-semibold">★ ${p.rating}</span>
-                </div>
-                <div class="text-xs text-stone-600 mt-0.5">${p.tradeLabel} • ${p.region}</div>
-              </div>
-              <div class="text-right">
-                <div class="text-sm font-bold text-brand-800">${p.rateDisplay}</div>
-                <div class="text-[11px] text-brand-600 font-medium">${p.availability}</div>
-              </div>
+      document.getElementById('cap-list-title').textContent = `My Available Capacity (${filtered.length})`;
+      document.getElementById('capacity-items-list').innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2.5">
+              <span class="font-bold text-sm text-brand-800">${item.title}</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${item.status === 'Available' ? 'bg-brand-100 text-brand-800' : 'bg-gold-400/30 text-brand-900'}">${item.status}</span>
             </div>
-            <div class="mt-3 pt-3 border-t border-sand-100 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200 font-medium">
-                ${p.ecoBadge}
-              </span>
-              <button onclick="event.stopPropagation(); toggleSelectProvider('${p.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${isSelected ? 'bg-gold-500 text-brand-900 font-bold' : 'bg-sand-100 text-brand-800 hover:bg-sand-200'}">
-                ${isSelected ? '✓ Added to Package' : '+ Add to Package'}
+            <div class="text-xs text-stone-600">📍 ${item.location} &nbsp;•&nbsp; 📅 ${item.dates}</div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-white border border-sand-200 text-[11px] text-brand-800 font-medium">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <div class="text-right">
+              <div class="text-base font-extrabold text-brand-800">CHF ${item.rate.toLocaleString('de-CH')}</div>
+              <div class="text-[11px] text-stone-500">per week</div>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="toggleCapacityStatus('${item.id}')" class="px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-600 text-white text-xs font-semibold cursor-pointer">
+                ✎ Toggle Status
               </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      buildMayCalendar('cap-calendar-grid');
+    }
+
+    function toggleCapacityStatus(id) {
+      const item = capacityItems.find(c => c.id === id);
+      if (item) {
+        item.status = item.status === 'Available' ? 'Listed' : 'Available';
+        renderCapacity();
+      }
+    }
+
+    function openCapacityModal() {
+      document.getElementById('capacity-modal').classList.remove('hidden');
+    }
+    function closeCapacityModal() {
+      document.getElementById('capacity-modal').classList.add('hidden');
+    }
+    function addNewCapacity() {
+      const title = document.getElementById('new-cap-title').value.trim();
+      const location = document.getElementById('new-cap-loc').value.trim();
+      const rate = parseInt(document.getElementById('new-cap-rate').value, 10) || 3500;
+      const dates = document.getElementById('new-cap-dates').value.trim();
+
+      if (title) {
+        capacityItems.unshift({
+          id: 'cap-' + Date.now(),
+          title,
+          status: 'Available',
+          location,
+          dates,
+          rate,
+          tags: ['Energy retrofit', 'SUVA certified']
+        });
+      }
+      closeCapacityModal();
+      renderCapacity();
+    }
+
+    // =========================================================
+    // STEP 3: RENDER REQUESTS & APPROVE/DECLINE WORKFLOW
+    // =========================================================
+    function setRequestTab(tab) {
+      selectedRequestTab = tab;
+      ['New', 'Pending', 'Reviewed'].forEach(t => {
+        const btn = document.getElementById('req-tab-' + t);
+        if (t === tab) {
+          btn.className = 'px-3.5 py-1.5 rounded-full bg-brand-700 text-white font-bold cursor-pointer';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-full bg-sand-100 text-brand-800 font-semibold cursor-pointer';
+        }
+      });
+      renderRequests();
+    }
+
+    function updateRequestTabCounts() {
+      ['New', 'Pending', 'Reviewed'].forEach(t => {
+        const count = requestsList.filter(r => r.status === t).length;
+        const btn = document.getElementById('req-tab-' + t);
+        if (btn) btn.textContent = `${t} (${count})`;
+      });
+    }
+
+    function renderRequests() {
+      updateRequestTabCounts();
+      const filtered = requestsList.filter(r => r.status === selectedRequestTab);
+      document.getElementById('req-col-title').textContent = `Incoming Requests (${filtered.length})`;
+
+      const container = document.getElementById('requests-cards-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 rounded-xl bg-sand-50 border border-sand-200 text-xs text-stone-500 text-center">No requests in "${selectedRequestTab}".</div>`;
+        document.getElementById('request-detail-box').innerHTML = `<div class="text-xs text-stone-500">Select another tab above to review requests.</div>`;
+        return;
+      }
+
+      if (!filtered.some(r => r.id === selectedRequestId)) {
+        selectedRequestId = filtered[0].id;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const isSel = r.id === selectedRequestId;
+        return `
+          <div onclick="selectRequestCard('${r.id}')" class="p-4 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${isSel ? 'bg-brand-50/60 border-brand-700 ring-1 ring-brand-700' : 'bg-sand-50 border-sand-200 hover:border-brand-600'}">
+            <div class="space-y-1">
+              <div class="font-bold text-sm text-brand-800">${r.title}</div>
+              <div class="text-xs text-stone-600">📍 ${r.location}</div>
+              <div class="text-xs text-stone-600">📅 ${r.dates}</div>
+              <div class="text-[11px] text-stone-500">Requested capacity: <strong class="text-brand-800">${r.capacity}</strong></div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[11px] text-stone-500">Estimated value</div>
+              <div class="text-sm font-extrabold text-brand-800">CHF ${r.value.toLocaleString('de-CH')}</div>
+              <div class="text-[11px] text-stone-500">(${r.duration})</div>
             </div>
           </div>
         `;
       }).join('');
 
-      renderDetailPanel();
+      const active = filtered.find(r => r.id === selectedRequestId) || filtered[0];
+      document.getElementById('request-detail-box').innerHTML = `
+        <div class="flex items-center justify-between border-b border-sand-100 pb-3">
+          <div class="font-bold text-brand-800 text-sm">📄 Request Details</div>
+          <span class="px-2.5 py-0.5 rounded bg-gold-400/30 text-brand-900 text-xs font-bold">${active.status}</span>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-lg font-extrabold text-brand-800">${active.title}</h3>
+          <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-1.5 text-xs">
+            <div>📍 <strong>${active.location}</strong></div>
+            <div>📅 <strong>${active.dates}</strong> (${active.duration})</div>
+            <div>👥 Requested capacity: <span class="px-2 py-0.5 rounded bg-gold-400/25 text-brand-900 font-bold">${active.capacity}</span></div>
+          </div>
+          <div class="text-xs space-y-1">
+            <div class="font-bold text-brand-800">Project details</div>
+            <p class="text-stone-600 leading-relaxed">${active.details}</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-brand-800">Scope of work</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${active.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-sand-100 text-brand-800 text-xs font-medium">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-brand-800">Estimated value</span>
+            <span class="text-lg font-extrabold text-brand-800">CHF ${active.value.toLocaleString('de-CH')} <span class="text-xs font-normal text-stone-500">(${active.duration})</span></span>
+          </div>
+          ${active.status !== 'Reviewed' ? `
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <button onclick="approveRequest('${active.id}')" class="py-2.5 rounded-lg bg-brand-700 hover:bg-brand-600 text-white text-xs font-bold transition cursor-pointer">
+                ✓ Approve
+              </button>
+              <button onclick="declineRequest('${active.id}')" class="py-2.5 rounded-lg bg-white hover:bg-sand-100 text-brand-800 border border-sand-300 text-xs font-bold transition cursor-pointer">
+                ✕ Decline
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
-    function renderDetailPanel() {
-      const p = PROVIDERS.find(item => item.id === inspectedId) || PROVIDERS[0];
-      document.getElementById('detail-content').innerHTML = `
-        <div class="space-y-3">
-          <div>
-            <h4 class="font-bold text-brand-800 text-base">${p.name}</h4>
-            <p class="text-xs text-stone-500">${p.tradeLabel}</p>
+    function selectRequestCard(id) {
+      selectedRequestId = id;
+      renderRequests();
+    }
+
+    function approveRequest(id) {
+      const req = requestsList.find(r => r.id === id);
+      if (!req) return;
+      req.status = 'Reviewed';
+
+      // Add directly to Confirmed Bookings (Connecting Step 3 -> Step 4)
+      const newBookId = 'book-' + Date.now();
+      bookingsList.unshift({
+        id: newBookId,
+        title: req.title,
+        location: req.location,
+        dates: req.dates,
+        duration: req.duration,
+        status: 'Confirmed',
+        resources: [req.capacity],
+        value: req.value,
+        schedule: [
+          { task: 'Site preparation & safety check', date: req.dates.split('–')[0].trim(), state: 'Confirmed' },
+          { task: `${req.capacity} — On site`, date: req.dates, state: 'Planned' }
+        ]
+      });
+      selectedBookingId = newBookId;
+      goToStep('bookings');
+    }
+
+    function declineRequest(id) {
+      const req = requestsList.find(r => r.id === id);
+      if (!req) return;
+      req.status = 'Reviewed';
+      if (!document.getElementById('view-dashboard').classList.contains('hidden')) {
+        renderDashboard();
+      } else {
+        renderRequests();
+      }
+    }
+
+    // =========================================================
+    // STEP 4: RENDER BOOKINGS & COORDINATED SCHEDULE
+    // =========================================================
+    function renderBookings() {
+      document.getElementById('book-count-confirmed').textContent = bookingsList.length;
+      document.getElementById('book-list-heading').textContent = `Confirmed Bookings (${bookingsList.length})`;
+
+      document.getElementById('bookings-list').innerHTML = bookingsList.map(b => {
+        const isSel = b.id === selectedBookingId;
+        return `
+          <div onclick="selectBooking('${b.id}')" class="p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${isSel ? 'bg-brand-50/70 border-brand-700 ring-1 ring-brand-700' : 'bg-sand-50 border-sand-200 hover:border-brand-600'}">
+            <div class="space-y-0.5">
+              <div class="font-bold text-xs text-brand-800">${b.title}</div>
+              <div class="text-[11px] text-stone-600">📍 ${b.location}</div>
+              <div class="text-[11px] text-stone-600">📅 ${b.dates}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded bg-brand-100 text-brand-800 text-[11px] font-bold shrink-0">${b.status}</span>
           </div>
-          <p class="text-xs text-stone-600 leading-relaxed">${p.notes}</p>
-          <div class="space-y-1.5 pt-2 border-t border-sand-100">
-            <div class="text-xs font-semibold text-brand-800">Verified Compliance:</div>
-            ${p.certifications.map(c => `
-              <div class="flex items-center gap-2 text-xs text-stone-700">
-                <span class="text-gold-600 font-bold">✓</span>
-                <span>${c}</span>
+        `;
+      }).join('');
+
+      const active = bookingsList.find(b => b.id === selectedBookingId) || bookingsList[0];
+      document.getElementById('booking-detail-panel').innerHTML = `
+        <div class="flex items-start justify-between gap-2 border-b border-sand-100 pb-3">
+          <div>
+            <h3 class="font-extrabold text-brand-800 text-base">${active.title}</h3>
+            <div class="text-xs text-stone-600">📍 ${active.location}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-brand-100 text-brand-800 text-xs font-bold">${active.status}</span>
+        </div>
+
+        <!-- Coordinated Schedule Timeline -->
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold text-brand-800">
+            <span>📅 Coordinated Schedule</span>
+            <span>${active.dates}</span>
+          </div>
+          <div class="divide-y divide-sand-200 text-xs">
+            ${active.schedule.map(s => `
+              <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-semibold text-brand-800">${s.task}</span>
+                <span class="text-stone-600">${s.date}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.state === 'Confirmed' ? 'bg-brand-700 text-white' : s.state === 'In Progress' ? 'bg-gold-400/30 text-brand-900' : 'bg-white border border-sand-300 text-stone-600'}">
+                  ${s.state}
+                </span>
               </div>
             `).join('')}
+          </div>
+        </div>
+
+        <!-- Contacts & Booking Summary Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2.5">
+            <div class="font-bold text-brand-800 text-sm">Contacts</div>
+            <div>
+              <div class="text-[11px] text-stone-500">Provider (Main)</div>
+              <div class="font-bold text-brand-800">IsoReno Services</div>
+              <div class="text-stone-600">+41 21 555 18 30 • operations@isoreno.ch</div>
+            </div>
+            <div class="pt-2 border-t border-sand-200">
+              <div class="text-[11px] text-stone-500">Contractor Coordination</div>
+              <div class="font-bold text-brand-800">RenovaBuild Operations</div>
+              <div class="text-stone-600">+41 21 555 18 31 • coordination@renovabuild.ch</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+            <div class="font-bold text-brand-800 text-sm">Booking Summary</div>
+            <div class="flex justify-between"><span class="text-stone-500">Dates</span><span class="font-semibold text-brand-800">${active.dates} (${active.duration})</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">Location</span><span class="font-semibold text-brand-800">${active.location}</span></div>
+            <div>
+              <span class="text-stone-500">Resources:</span>
+              <ul class="mt-1 font-semibold text-brand-800 space-y-0.5">
+                ${active.resources.map(res => `<li>• ${res}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="pt-2.5 mt-2 border-t border-sand-200 flex items-center justify-between">
+              <span class="font-bold text-brand-800">Total value <span class="font-normal text-stone-500">(excl. VAT)</span></span>
+              <span class="px-2.5 py-1 rounded bg-gold-400/30 text-brand-900 font-extrabold text-sm">CHF ${active.value.toLocaleString('de-CH')}</span>
+            </div>
           </div>
         </div>
       `;
     }
 
-    function renderSummary() {
-      const weeks = parseInt(document.getElementById('input-weeks').value, 10);
-      const projectName = document.getElementById('input-project-name').value;
-      const region = document.getElementById('input-region').value;
-      const startDate = document.getElementById('input-start-date').value;
-
-      document.getElementById('pkg-title').textContent = projectName;
-      document.getElementById('pkg-subtitle').textContent = `${region} • ${weeks} Week(s) starting ${startDate}`;
-
-      const chosen = PROVIDERS.filter(p => selectedIds.includes(p.id));
-      let subtotal = 0;
-
-      document.getElementById('selected-resources-summary').innerHTML = chosen.map(p => {
-        const lineTotal = p.weeklyCost * weeks;
-        subtotal += lineTotal;
-        return `
-          <div class="px-6 py-4 flex items-center justify-between gap-4">
-            <div>
-              <div class="font-semibold text-sm text-brand-800">${p.tradeLabel}</div>
-              <div class="text-xs text-stone-500">${p.name} • ${p.rateDisplay} × ${weeks} wk(s)</div>
-            </div>
-            <div class="font-bold text-sm text-brand-800">CHF ${lineTotal.toLocaleString('de-CH')}</div>
-          </div>
-        `;
-      }).join('');
-
-      const fee = Math.round(subtotal * 0.05);
-      const total = subtotal + fee;
-
-      document.getElementById('calc-subtotal').textContent = `CHF ${subtotal.toLocaleString('de-CH')}`;
-      document.getElementById('calc-fee').textContent = `CHF ${fee.toLocaleString('de-CH')}`;
-      document.getElementById('calc-total').textContent = `CHF ${total.toLocaleString('de-CH')}`;
-
-      document.getElementById('confirmation-card').innerHTML = `
-        <div class="flex justify-between"><span class="text-stone-500">Project:</span><span class="font-semibold text-brand-800">${projectName}</span></div>
-        <div class="flex justify-between"><span class="text-stone-500">Region & Start:</span><span class="font-semibold text-brand-800">${region} • ${startDate} (${weeks} wks)</span></div>
-        <div class="flex justify-between"><span class="text-stone-500">Coordinated Providers:</span><span class="font-semibold text-brand-800">${chosen.length} Verified SMEs</span></div>
-        <div class="flex justify-between pt-2 border-t border-sand-100"><span class="text-stone-500">Total Package (incl. 5% fee):</span><span class="font-bold text-gold-600">CHF ${total.toLocaleString('de-CH')}</span></div>
-      `;
+    function selectBooking(id) {
+      selectedBookingId = id;
+      renderBookings();
     }
 
-    function goToStep(step) {
-      [1, 2, 3, 4].forEach(n => {
-        document.getElementById('step-' + n).classList.add('hidden');
-        const navBtn = document.getElementById('nav-' + n);
-        const badge = navBtn.querySelector('span');
-        if (n === step) {
-          navBtn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition bg-brand-900 text-white font-medium border-l-4 border-gold-500';
-          badge.className = 'w-5 h-5 rounded-full bg-gold-500 text-brand-900 text-xs flex items-center justify-center font-semibold';
-        } else {
-          navBtn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition text-sand-200 hover:bg-brand-900/60';
-          badge.className = 'w-5 h-5 rounded-full bg-brand-900 text-sand-200 text-xs flex items-center justify-center font-semibold';
-        }
-      });
-
-      document.getElementById('step-' + step).classList.remove('hidden');
-
-      const headers = {
-        1: ['Step 1 of 4 — Submit a Request', 'New Renovation Project Brief'],
-        2: ['Step 2 of 4 — Find & Verify Providers', 'Verified Swiss Specialists & Shared Equipment'],
-        3: ['Step 3 of 4 — Receive a Coordinated Offer', 'Synchronized Package & Fee Transparency'],
-        4: ['Step 4 of 4 — Confirm & Coordinate', 'Booking Confirmed & Dispatch Ready']
-      };
-      document.getElementById('step-eyebrow').textContent = headers[step][0];
-      document.getElementById('step-title').textContent = headers[step][1];
-
-      if (step === 2) renderProviders();
-      if (step === 3 || step === 4) renderSummary();
+    // =========================================================
+    // STEP 6: SAVE SETTINGS FEEDBACK
+    // =========================================================
+    function saveSettingsFeedback() {
+      const btn = document.getElementById('btn-save-settings');
+      btn.textContent = '✓ Changes Saved!';
+      setTimeout(() => {
+        btn.textContent = '✓ Save Changes';
+      }, 2000);
     }
+
+    // Initialize Step 1 on load
+    renderDashboard();
   </script>
 </body>
 </html>
